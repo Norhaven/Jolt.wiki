@@ -1,2 +1,2 @@
 * **[Library](Home)**
-> * **[Type Checking/Conversion](Type-Checking)**
+> * **[Type Checking/Conversion](Type Checking and Conversion)**

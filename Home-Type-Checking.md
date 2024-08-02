@@ -1,1 +1,0 @@
-Description of type checking library methods.

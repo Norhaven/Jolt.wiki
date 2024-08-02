@@ -1,2 +1,2 @@
-* ### [Library](Home)
-> * ### [Type Checking](TypeChecking)
+* **[Library](Home)**
+> * **[Type Checking](TypeChecking)**

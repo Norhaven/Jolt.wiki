@@ -143,7 +143,7 @@ This method will split a string into an array based on a delimiter string.
 That will create this:
 ```json
 {
-    "pieces": ["this", "is", "some", "text ]
+    "pieces": ["this", "is", "some", "text" ]
 }
 ```
 

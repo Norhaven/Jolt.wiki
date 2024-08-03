@@ -43,8 +43,7 @@ A transformer for converting all of those to a different type would look somethi
     "integer": "#valueOf($.integer)->#toDecimal()",
     "decimal": "#valueOf($.decimal)->#toInteger()",
     "string": "#valueOf($.string)->#toBoolean()",
-    "boolean": "#valueOf($.boolean)->#toString()",
-    "array": "#valueOf($.array)->#isArray()"
+    "boolean": "#valueOf($.boolean)->#toString()"
 }
 ```
 And that will create this output:

@@ -2,11 +2,15 @@ There is one way to perform a loop but there's a lot to talk about. Let's take a
 ```json
 {
     "someObject": {
-        "text": "This is some text"
+        "text": "This is some text",
+        "number": 10
     },
     "someArray": [
         {
             "number": 1
+        },
+        {
+            "number": 2
         }
     ]
 }
@@ -18,7 +22,8 @@ The loop method call must be used as a part of the property name because the pro
 ```json
 {
     "#loop($.someObject)->'resultObject'": {
-        "textResult": "#loopValueOf($.text)"
+        "textResult": "#loopValueOf($.text)",
+        "numberResult": "#loopValueOf($.number)"
     },
     "#loop($.someArray)->'resultArray'": [
         {
@@ -27,3 +32,21 @@ The loop method call must be used as a part of the property name because the pro
     ]
 }
 ```
+And that means that the resulting transformation will be:
+```json
+{
+    "resultObject": {
+        "textResult": "This is some text",
+        "numberResult": 10
+    },
+    "resultArray": [
+        {
+            "numberResult": 1
+        },
+        {
+            "numberResult": 2
+        }
+    ]
+}
+```
+You'll notice that, instead of using `valueOf`, we're using a different method called `loopValueOf`. The `valueOf` method starts from the JSON document root and searches for a path from there, which doesn't help us much because we need the source value from the current property or object we're iterating over.

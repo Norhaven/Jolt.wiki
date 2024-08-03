@@ -55,7 +55,7 @@ And that will create this output:
     "boolean": "true"
 }
 ```
-You'll notice a few things about the numeric values at this point. The initial value of `integer` was 1 and conversion to decimal didn't seem to modify the value at all, which is expected. There's no reason to make that visually represented as a `1.0` just due to conversion, but if you had tried to immediately use it in a situation requiring a decimal it would have worked just fine. For example, let's chain a type check after it just to be sure.
+You'll notice a few things about the numeric values at this point. The initial value of `integer` was `1` and conversion to decimal didn't seem to modify the value at all, which is expected. There's no reason to make that visually represented as a `1.0` just due to conversion, but if you had tried to immediately use it in a situation requiring a decimal it would have worked just fine. For example, let's chain a type check after it just to be sure.
 ```json
 {
     "isDecimal": "#valueOf($.integer)->#toDecimal()->#isDecimal()"

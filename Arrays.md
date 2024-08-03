@@ -202,3 +202,39 @@ And the output will be:
 ```
 
 ## groupBy
+
+This method will group an array of objects by the provided property name into an array of a grouped structure.
+```json
+{
+   "groupedObjects": "#groupBy($.arrayOfObjects, 'value')"
+}
+```
+And the output will be:
+```json
+{
+    "groupedObjects": [
+        {
+            "key": 2,
+            "results": [
+                {
+                    "name": "Joe",
+                    "value": 2
+                }
+            ]
+        },
+        {
+            "key": 1,
+            "results": [
+                {
+                    "name": "Bob",
+                    "value": 1
+                },
+                {
+                    "name": "Jim",
+                    "value": 1
+                }
+            ]
+        }     
+    ]
+}
+```

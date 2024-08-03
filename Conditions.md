@@ -34,7 +34,7 @@ This method is a little bit more involved than your standard `if` expression but
     "#includeIf($.booleanTrue)->'isTrue'": {
         "result": "#valueOf($.trueString)"
     },
-    #includeIf($.booleanFalse)->'isFalse'": {
+    "#includeIf($.booleanFalse)->'isFalse'": {
         "result": "#valueOf($.falseString)"
     }
 }

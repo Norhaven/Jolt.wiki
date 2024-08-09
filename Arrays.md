@@ -19,7 +19,6 @@ This is all about arrays! Let's dive in and take a look at the source JSON we'll
     ]
 }
 ```
-We'll also be partly using the piped method syntax for readability, but you can use any of these methods the regular way as well.
 
 ## length
 

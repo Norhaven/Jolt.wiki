@@ -46,7 +46,7 @@ This will join all of the array elements in sequential order, separated by the s
 And the output will be:
 ```json
 {
-    "combined": "1,2,5.5"
+    "combined": "1,5.5,2"
 }
 ```
 

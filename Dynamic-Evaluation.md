@@ -30,7 +30,7 @@ Replacing the `valueOf` call with a call to `eval` will fire up the expression i
 Using that instead will become this:
 ```json
 {
-    "result": "1"
+    "result": "2"
 }
 ```
 You can also use this on the property name side of things as well.
@@ -42,6 +42,6 @@ You can also use this on the property name side of things as well.
 Which will output this:
 ```json
 {
-    "1": "1 + 3 - 2"
+    "2": "1 + 3 - 2"
 }
 ```

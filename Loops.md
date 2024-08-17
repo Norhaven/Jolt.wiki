@@ -30,11 +30,7 @@ The foreach method call must be used as a part of the property name because the 
 ```
 And that means that the resulting transformation will be:
 ```json
-{
-    "resultObject": {
-        "textResult": "This is some text",
-        "numberResult": 10
-    },
+{    
     "resultArray": [
         {
             "numberResult": 1

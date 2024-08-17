@@ -145,13 +145,13 @@ That will output this:
 ```
 So, what happened? The first property that was iterated over in the source JSON was the `text` property, which set the `index` property to `0` and the `value` property to `"This is some text"`. The second property that was iterated over was the `number` property, so that set the `index` property to `1` and the `value` property to `10`. So what can we do about it? Let's take a look at the next method.
 
-## loopPropertyName
+## loopProperty
 
 Like the `foreach` method, this method is only valid on the property name side of your JSON. This will take the name of the current source property and use that as the name of the new property. For example:
 ```json
 {
     "#foreach(@x in $.someObject)->'resultObject'": {
-        "#loopPropertyName()": "@x"
+        "#loopProperty()": "@x"
     }
 }
 ```

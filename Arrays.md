@@ -13,7 +13,7 @@ This is all about arrays! Let's dive in and take a look at the source JSON we'll
             "value": 2
         },
         {
-            "name": "Jim",
+            "name": "Joe",
             "value": 1
         }
     ]
@@ -171,7 +171,7 @@ And the output will be:
             "value": 1
         },        
         {
-            "name": "Jim",
+            "name": "Joe",
             "value": 1
         },
         {
@@ -205,7 +205,7 @@ And the output will be:
             "value": 1
         },        
         {
-            "name": "Jim",
+            "name": "Joe",
             "value": 1
         }        
     ]
@@ -241,11 +241,33 @@ And the output will be:
                     "value": 1
                 },
                 {
-                    "name": "Jim",
+                    "name": "Joe",
                     "value": 1
                 }
             ]
         }     
+    ]
+}
+```
+
+## summarizeWith
+
+This method will summarize a grouped array using a property within each group results. For example, the following snippet will group the object array by its `name` property, then for each grouped set of results it will find the maximum value in that result set's `value` property. 
+```json
+{
+    "summary": "#groupBy($.arrayOfObjects, @x: @x.name)->#summarizeWith(@seq: #max(@seq, @x: @x.value))"
+}
+```
+And the output will be:
+```json
+{
+    "summary": [
+        {
+            "Bob": 1
+        },
+        {
+            "Joe": 2
+        } 
     ]
 }
 ```

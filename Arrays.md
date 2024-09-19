@@ -20,6 +20,8 @@ This is all about arrays! Let's dive in and take a look at the source JSON we'll
 }
 ```
 
+Some of these methods will optionally take a lambda expression to allow further refining your results. When optional, both ways will be demonstrated.
+
 ## length
 
 This returns the number of elements in the array.
@@ -52,16 +54,18 @@ And the output will be:
 
 ## any
 
-This will be true if at least one array element exists.
+This will be true if at least one array element exists that matches the predicate (if present).
 ```json
 {
-   "atLeastOne": "#any($.arrayOfNumbers)"
+    "atLeastOne": "#any($.arrayOfNumbers)",
+    "atLeastOneThree": "#any($.arrayOfObjects, @x: @x.value = 3)"
 }
 ```
 And the output will be:
 ```json
 {
-    "atLeastOne": true
+    "atLeastOne": true,
+    "atLeastOneThree": true
 }
 ```
 
@@ -85,13 +89,15 @@ And the output will be:
 This will return the maximum value present in an array of numbers.
 ```json
 {
-   "maxValue": "#max($.arrayOfNumbers)"
+    "maxValue": "#max($.arrayOfNumbers)",
+    "maxValueOfProperty": "#max($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:
 ```json
 {
-    "maxValue": 5.5
+    "maxValue": 5.5,
+    "maxValueOfProperty": 2
 }
 ```
 
@@ -100,13 +106,15 @@ And the output will be:
 This will return the minimum value present in an array of numbers.
 ```json
 {
-   "minValue": "#min($.arrayOfNumbers)"
+    "minValue": "#min($.arrayOfNumbers)",
+    "minValueOfProperty": "#min($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:
 ```json
 {
-    "minValue": 1
+    "minValue": 1,
+    "minValueOfProperty": 1
 }
 ```
 
@@ -115,13 +123,15 @@ And the output will be:
 This will return the sum of all elements in an array of numbers.
 ```json
 {
-   "total": "#sum($.arrayOfNumbers)"
+    "total": "#sum($.arrayOfNumbers)",
+    "totalOfProperty": "#sum($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:
 ```json
 {
-    "total": 8.5
+    "total": 8.5,
+    "totalOfProperty": 4
 }
 ```
 
@@ -130,13 +140,15 @@ And the output will be:
 This will return the average value present in an array of numbers.
 ```json
 {
-   "averageValue": "#average($.arrayOfNumbers)"
+    "averageValue": "#average($.arrayOfNumbers)",
+    "averageValueOfProperty": "#average($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:
 ```json
 {
-    "maxValue": 2.833333
+    "averageValue": 2.833333,
+    "averageValueOfProperty": 1.33333
 }
 ```
 
@@ -146,7 +158,7 @@ This will return the numeric array with its elements ordered in ascending order.
 ```json
 {
    "ordered": "#orderBy($.arrayOfNumbers)",
-   "orderedObjects": "#orderBy($.arrayOfObjects, 'value')"
+   "orderedObjects": "#orderBy($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:
@@ -176,7 +188,7 @@ This will return the numeric array with its elements ordered in descending order
 ```json
 {
     "ordered": "#orderByDesc($.arrayOfNumbers)",
-    "orderedObjects": "#orderByDesc($.arrayOfObjects, 'value')"    
+    "orderedObjects": "#orderByDesc($.arrayOfObjects, @x: @x.value)"    
 }
 ```
 And the output will be:
@@ -205,7 +217,7 @@ And the output will be:
 This method will group an array of objects by the provided property name into an array of a grouped structure.
 ```json
 {
-   "groupedObjects": "#groupBy($.arrayOfObjects, 'value')"
+   "groupedObjects": "#groupBy($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:

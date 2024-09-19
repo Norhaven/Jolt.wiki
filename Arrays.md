@@ -42,7 +42,7 @@ And the output will be:
 This will join all of the array elements in sequential order, separated by the specified delimiter.
 ```json
 {
-   "combined": "#joinWith($.arrayOfNumbers, ',')"
+    "combined": "#joinWith($.arrayOfNumbers, ',')"
 }
 ```
 And the output will be:
@@ -157,8 +157,8 @@ And the output will be:
 This will return the numeric array with its elements ordered in ascending order.
 ```json
 {
-   "ordered": "#orderBy($.arrayOfNumbers)",
-   "orderedObjects": "#orderBy($.arrayOfObjects, @x: @x.value)"
+    "ordered": "#orderBy($.arrayOfNumbers)",
+    "orderedObjects": "#orderBy($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:
@@ -217,7 +217,7 @@ And the output will be:
 This method will group an array of objects by the provided property name into an array of a grouped structure.
 ```json
 {
-   "groupedObjects": "#groupBy($.arrayOfObjects, @x: @x.value)"
+    "groupedObjects": "#groupBy($.arrayOfObjects, @x: @x.value)"
 }
 ```
 And the output will be:

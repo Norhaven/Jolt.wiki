@@ -5,3 +5,4 @@
 > * **[Loops](Loops)**
 > * **[Arrays](Arrays)**
 > * **[Evaluation](Dynamic-Evaluation)**
+> * **[Lambdas](Lambdas)**

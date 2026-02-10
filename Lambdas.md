@@ -15,7 +15,10 @@ public static IEnumerable<long> CustomFilter(IEnumerable<string> sequence, Func<
     {
         var result = convertStringToLong(value);
         
-        // TODO: Custom logic could go here
+        if (result <= 5)
+        {
+            continue;
+        }
 
         yield return result;
     }
@@ -24,7 +27,7 @@ public static IEnumerable<long> CustomFilter(IEnumerable<string> sequence, Func<
 Prior to version `1.4.6` of Jolt, this would be an uncallable external method. However, now we can create a transformer like this:
 ```json
 {
-    "result": "#valueOf($.someStringArray)->#customFilter(@x: #toInteger(@x) > 5)"
+    "result": "#valueOf($.someStringArray)->#customFilter(@x: #toInteger(@x))"
 }
 ```
 And with a source document containing this:

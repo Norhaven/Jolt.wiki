@@ -24,7 +24,7 @@ public static IEnumerable<long> CustomFilter(IEnumerable<string> sequence, Func<
     }
 }
 ```
-Prior to version `1.4.6` of Jolt, this would be an uncallable external method. However, now we can create a transformer like this:
+Prior to version `1.4.7` of Jolt, this would be an uncallable external method. However, now we can create a transformer like this:
 ```json
 {
     "result": "#valueOf($.someStringArray)->#customFilter(@x: #toInteger(@x))"

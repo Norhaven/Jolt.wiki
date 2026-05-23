@@ -1,5 +1,6 @@
-There are times when you may want to evaluate a string as an expression instead of just as a string value. That's what this is for! Let's take a look at the source JSON that will be used here.
+There are times when you may want to evaluate a string as an expression instead of just as a string value. This is also very unsafe if you are pulling input strings in that might have side effects or security implications, so you must opt-in to Unsafe usage up front in your transformer if you really do need this ability. Be cautious! 
 
+Let's take a look at the source JSON that will be used here.
 ```json
 {
     "value": "1 + 3 - 2"

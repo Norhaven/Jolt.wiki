@@ -31,10 +31,10 @@ This method is a little bit more involved than your standard `if` expression but
 
 ```json
 {
-    "#includeIf($.booleanTrue)->'isTrue'": {
+    "#includeIf($.booleanTrue) into 'isTrue'": {
         "result": "#valueOf($.trueString)"
     },
-    "#includeIf($.booleanFalse)->'isFalse'": {
+    "#includeIf($.booleanFalse) into 'isFalse'": {
         "result": "#valueOf($.falseString)"
     }
 }

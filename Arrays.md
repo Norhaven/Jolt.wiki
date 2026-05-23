@@ -58,7 +58,7 @@ This will be true if at least one array element exists that matches the predicat
 ```json
 {
     "atLeastOne": "#any($.arrayOfNumbers)",
-    "atLeastOneThree": "#any($.arrayOfObjects, @x: @x.value = 3)"
+    "atLeastOneThree": "#any($.arrayOfObjects, @x: @x.value == 3)"
 }
 ```
 And the output will be:

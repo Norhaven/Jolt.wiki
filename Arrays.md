@@ -263,10 +263,12 @@ And the output will be:
 {
     "summary": [
         {
-            "Bob": 1
+            "key": "Bob",
+            "value": 1
         },
         {
-            "Joe": 2
+            "key": "Joe",
+            "value": 2
         } 
     ]
 }

@@ -255,7 +255,7 @@ And the output will be:
 This method will summarize a grouped array using a property within each group results. For example, the following snippet will group the object array by its `name` property, then for each grouped set of results it will find the maximum value in that result set's `value` property. 
 ```json
 {
-    "summary": "#groupBy($.arrayOfObjects, @x: @x.name)->#summarizeWith(@seq: #max(@seq, @x: @x.value))"
+    "summary": "#groupBy($.arrayOfObjects, @x: @x.name)->#summarizeWith(@group: #max(@group.results, @x: @x.value))"
 }
 ```
 And the output will be:
